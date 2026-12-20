@@ -73,7 +73,11 @@ a{color:var(--teal)}
 .done-check{width:56px;height:56px;border-radius:50%;background:var(--done);color:var(--done-ink);display:grid;place-items:center;font-size:28px;margin:4px auto 8px}
 .tomorrow{color:var(--muted);font-size:14px;margin-top:6px}
 .undo{color:var(--muted);text-decoration:underline;font-size:14px;padding:6px 10px}
-.paused-tag{display:inline-block;background:var(--surface2);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--muted);font-weight:600}
+.notice{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14.5px;line-height:1.55}
+.text-body .sec-head{font-family:"Frank Ruhl Libre",serif;font-size:1.05em;font-weight:900;color:var(--teal);margin:26px 0 10px}
+.text-body .sec-head:first-child{margin-top:4px}
+.bidi-num{unicode-bidi:isolate;direction:ltr;display:inline-block}
+.chip.off-note{opacity:.55;text-decoration:line-through}
 .empty-hero{text-align:center;padding:26px 10px 6px}
 .empty-hero h2{font-size:28px;margin:0 0 6px}
 .empty-hero p{color:var(--muted);margin:0 auto;max-width:38ch}
@@ -132,16 +136,17 @@ details.days summary{font-weight:600;padding:10px 0;cursor:pointer;min-height:44
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px;direction:ltr}
 .cal-head h2{margin:0;font-size:24px}
 .cal-viewport{overflow:hidden}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transform:translate3d(0,0,0);backface-visibility:hidden}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;gap:4px;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transform:translate3d(0,0,0);backface-visibility:hidden}
 .cal-grid.cal-dragging,.cal-grid.cal-animating{will-change:transform}
 .cal-dow{text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:4px 0}
-.cal-cell{aspect-ratio:.82;border-radius:12px;background:var(--surface);border:1px solid var(--line);padding:5px 6px;text-align:start;display:flex;flex-direction:column;min-height:52px}
+.cal-cell{aspect-ratio:.82;border-radius:12px;background:var(--surface);border:1px solid var(--line);padding:5px 6px;text-align:start;display:flex;flex-direction:column;min-height:52px;min-width:0;overflow:hidden}
 .cal-cell.out{opacity:.38}
 .cal-cell.today{border-color:var(--gold);border-width:2px}
 .cal-cell.sel{background:var(--surface2);border-color:var(--accent)}
 .cal-cell .g{font-weight:700;font-size:15px;line-height:1.1}
+.cal-cell .h{overflow-wrap:anywhere}
 .cal-cell .h{font-size:11px;color:var(--muted);line-height:1.2}
-.cal-cell .parsha{font-size:10px;color:var(--teal);font-weight:700;line-height:1.15;overflow:hidden}
+.cal-cell .parsha{font-size:10px;color:var(--teal);font-weight:700;line-height:1.15;overflow:hidden;overflow-wrap:anywhere;max-width:100%}
 .dots{display:flex;gap:3px;margin-top:auto;padding-top:2px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .dot.done{background:var(--done)}
@@ -266,7 +271,7 @@ var CORPORA=[
  B("Volume 3","חלק ג׳",344,"Mishnah_Berurah",{from:243}),B("Volume 4","חלק ד׳",428,"Mishnah_Berurah",{from:345}),
  B("Volume 5","חלק ה׳",529,"Mishnah_Berurah",{from:429}),B("Volume 6","חלק ו׳",697,"Mishnah_Berurah",{from:530})]},
 {id:"arukh",he:"ערוך השולחן",en:"Arukh HaShulchan",unitHe:"סימן",unitEn:"siman",unitPluralHe:"סימנים",unitPluralEn:"simanim",prefix:"Arukh_HaShulchan,_",books:[
- B("Orach Chayim","אורח חיים",697),B("Yoreh De'ah","יורה דעה",403,"Yoreh_De'ah"),B("Even HaEzer","אבן העזר",178),B("Choshen Mishpat","חושן משפט",427)]}
+ B("Orach Chayim","אורח חיים",697,"Orach_Chaim"),B("Yoreh De'ah","יורה דעה",403,"Yoreh_De'ah"),B("Even HaEzer","אבן העזר",178),B("Choshen Mishpat","חושן משפט",427)]}
 ];
 var PRESETS=[
  {id:"daf",calTitle:"Daf Yomi",he:"דף יומי",en:"Daf Yomi",icon:"ד",subHe:"דף גמרא בכל יום, עם כל עם ישראל",subEn:"A page of Talmud a day, with Jews everywhere"},
@@ -279,12 +284,12 @@ he:{today:"היום",plans:"תוכניות",calendar:"לוח",settings:"הגדר
  welcome:"מה נלמד היום?",welcomeSub:"בחרו תוכנית מוכנה, או בנו תוכנית משלכם — המנה הראשונה מחכה כבר היום.",
  presets:"תוכניות מוכנות",custom:"תוכנית אישית",customSub:"בחירת ספר, קצב וימים",newPlan:"תוכנית חדשה",
  todayIs:"היום",added:"התוכנית נוספה",alreadyHave:"התוכנית כבר קיימת",wellDone:"כל הכבוד!",finishedAll:"סיימתם את התוכנית כולה 🎉",
- undo:"ביטול",paused:"מושהית",pause:"השהיה",resume:"המשך",deletePlan:"מחיקת התוכנית",editPlan:"עריכת התוכנית",
+ undo:"ביטול",deletePlan:"מחיקת התוכנית",editPlan:"עריכת התוכנית",saveChanges:"שמירת השינויים",planName:"שם התוכנית",planNameHint:"אפשר להשאיר ריק — ייווצר שם אוטומטי",startDate:"תאריך התחלה",startsOn:function(d){return "מתחילים ב־"+d;},keepPlace:"להמשיך מהמקום שהגעתי אליו",restartScope:"להתחיל את הטווח החדש מההתחלה",editNote:"ההיסטוריה והרצף נשמרים. אפשר לשנות ספר, טווח, שם, התחלה וקצב.",yerushalmiWarn:"שימו לב: פרק שלם בירושלמי הוא מנה ארוכה מאוד. אפשר להתחיל מפרק אחד ולראות איך זה מרגיש.",minPace:function(unit,date){return "זה פחות מ"+unit+" אחד ביום, אז הקצב המינימלי הוא "+unit+" אחד ביום — ומסיימים כבר ב־"+date+", לפני התאריך שבחרתם.";},exported:"הגיבוי יוצא — בדקו את ההורדות",deletedAll:"כל הנתונים נמחקו",openSefaria:"פתיחה בספריא",amud:function(n){return "עמוד "+(n===0?"א׳":"ב׳");},halakha:function(n){return "הלכה "+n;},chapterHead:function(n){return "פרק "+n;},shabbatSkippedNote:"שבת מדולגת",effectiveDays:function(n){return n+"/7 ימי לימוד בפועל";},
  newPlanTitle:"תוכנית חדשה",chooseWhat:"מה תרצו ללמוד?",orCustom:"או תוכנית אישית",continueBtn:"המשך",create:"יצירת התוכנית",back:"חזרה",cancel:"ביטול",
  from:"מ־",to:"עד",book:"ספר",pace:"קצב",howMuch:"כמה ביום",finishBy:"לסיים עד תאריך",perDay:"ביום",
  skipShabbat:"לדלג על שבת",skipShabbatSub:"המנה של שבת עוברת ליום הלימוד הבא",studyDays:"ימי לימוד",
- preview:function(per,unit,days,date){return per+" "+unit+" ביום · "+days+" ימי לימוד · מסיימים ב־"+date;},
- studyDaysCount:function(n){return n+" ימי לימוד";},finishOn:function(d){return "מסיימים ב־"+d;},
+ preview:function(per,unit,days,date){return per+" "+unit+" ביום · "+(days===1?"יום לימוד אחד":days+" ימי לימוד")+" · מסיימים ב־"+date;},
+ studyDaysCount:function(n){return n===1?"יום לימוד אחד":n+" ימי לימוד";},finishOn:function(d){return "מסיימים ב־"+d;},
  days:["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","שבת"],daysFull:["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"],
  language:"שפה",theme:"מראה",light:"בהיר",dark:"כהה",system:"לפי המכשיר",defaultDays:"ימי לימוד כברירת מחדל",
  backup:"גיבוי",exportBtn:"ייצוא גיבוי (JSON)",importBtn:"ייבוא גיבוי",imported:"הגיבוי יובא",importFail:"הקובץ לא תקין",
@@ -294,7 +299,7 @@ he:{today:"היום",plans:"תוכניות",calendar:"לוח",settings:"הגדר
  loading:"טוענים את הטקסט…",loadFail:"לא הצלחנו לטעון את הטקסט. בדקו את החיבור ונסו שוב.",retry:"נסו שוב",
  hebrew:"עברית",english:"English",both:"שניהם",poweredBy:"הטקסט באדיבות ספריא · Powered by Sefaria",
  noPortions:"אין מנות ביום הזה",portionsOn:"מנות ביום זה",doneTag:"הושלם",plannedTag:"מתוכנן",
- progressPct:function(p){return p+"% הושלמו";},remaining:function(n){return "נותרו "+n+" ימי לימוד";},
+ progressPct:function(p){return p+"% הושלמו";},remaining:function(n){return n===1?"נותר יום לימוד אחד":"נותרו "+n+" ימי לימוד";},
  planDone:"התוכנית הושלמה",startToday:"המנה הראשונה — היום",shabbatNote:"שבת שלום — אין מנה היום בתוכנית זו",
  checkOff:"סיימתי את המנה",markedDone:"סומן כהושלם",rescheduled:"התוכנית התעדכנה בעקבות ימים שפספסתם",
  allDoneToday:"סיימתם את כל המנות להיום",seeTomorrow:function(t){return "מחר: "+t;},
@@ -306,12 +311,12 @@ en:{today:"Today",plans:"Plans",calendar:"Calendar",settings:"Settings",done:"Do
  welcome:"What shall we learn today?",welcomeSub:"Pick a ready-made plan, or build your own — your first portion is ready today.",
  presets:"Ready-made plans",custom:"Custom plan",customSub:"Choose a book, pace and days",newPlan:"New plan",
  todayIs:"Today",added:"Plan added",alreadyHave:"You already have this plan",wellDone:"Well done!",finishedAll:"You finished the whole plan 🎉",
- undo:"Undo",paused:"Paused",pause:"Pause",resume:"Resume",deletePlan:"Delete plan",editPlan:"Edit plan",
+ undo:"Undo",deletePlan:"Delete plan",editPlan:"Edit plan",saveChanges:"Save changes",planName:"Plan name",planNameHint:"Leave blank for an automatic name",startDate:"Start date",startsOn:function(d){return "Starts "+d;},keepPlace:"Continue from where I am",restartScope:"Start the new range from the beginning",editNote:"History and streak are kept. You can change the book, range, name, start and pace.",yerushalmiWarn:"Note: a whole Yerushalmi chapter is a very long portion. Consider starting with one chapter and seeing how it feels.",minPace:function(unit,date){return "That is less than 1 "+unit+" a day, so the minimum pace is 1 "+unit+" a day — finishing "+date+", before the date you picked.";},exported:"Backup exported — check your downloads",deletedAll:"All data deleted",openSefaria:"Open on Sefaria",amud:function(n){return "Amud "+(n===0?"a":"b");},halakha:function(n){return "Halakha "+n;},chapterHead:function(n){return "Chapter "+n;},shabbatSkippedNote:"Shabbat skipped",effectiveDays:function(n){return n+"/7 study days in practice";},
  newPlanTitle:"New plan",chooseWhat:"What would you like to learn?",orCustom:"Or a custom plan",continueBtn:"Continue",create:"Create plan",back:"Back",cancel:"Cancel",
  from:"From",to:"To",book:"Book",pace:"Pace",howMuch:"How much per day",finishBy:"Finish by a date",perDay:"per day",
  skipShabbat:"Skip Shabbat",skipShabbatSub:"Shabbat's portion moves to the next study day",studyDays:"Study days",
- preview:function(per,unit,days,date){return per+" "+unit+" a day · "+days+" study days · finishing "+date;},
- studyDaysCount:function(n){return n+" study days";},finishOn:function(d){return "Finishing "+d;},
+ preview:function(per,unit,days,date){return per+" "+unit+" a day · "+(days===1?"1 study day":days+" study days")+" · finishing "+date;},
+ studyDaysCount:function(n){return n===1?"1 study day":n+" study days";},finishOn:function(d){return "Finishing "+d;},
  days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],daysFull:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
  language:"Language",theme:"Appearance",light:"Light",dark:"Dark",system:"System",defaultDays:"Default study days",
  backup:"Backup",exportBtn:"Export backup (JSON)",importBtn:"Import backup",imported:"Backup imported",importFail:"That file isn't valid",
@@ -321,7 +326,7 @@ en:{today:"Today",plans:"Plans",calendar:"Calendar",settings:"Settings",done:"Do
  loading:"Loading the text…",loadFail:"Couldn't load the text. Check your connection and try again.",retry:"Try again",
  hebrew:"עברית",english:"English",both:"Both",poweredBy:"Text courtesy of Sefaria · Powered by Sefaria",
  noPortions:"No portions on this day",portionsOn:"Portions on this day",doneTag:"Done",plannedTag:"Planned",
- progressPct:function(p){return p+"% complete";},remaining:function(n){return n+" study days left";},
+ progressPct:function(p){return p+"% complete";},remaining:function(n){return n===1?"1 study day left":n+" study days left";},
  planDone:"Plan complete",startToday:"First portion — today",shabbatNote:"Shabbat Shalom — no portion today in this plan",
  checkOff:"I finished this portion",markedDone:"Marked done",rescheduled:"Your plan shifted after missed days",
  allDoneToday:"You've finished all of today's portions",seeTomorrow:function(t){return "Tomorrow: "+t;},
@@ -330,7 +335,7 @@ en:{today:"Today",plans:"Plans",calendar:"Calendar",settings:"Settings",done:"Do
  finishDateLabel:"Finish date",paceEdit:"Pace (per day)",created:"Created ",prevMonth:"Previous month",nextMonth:"Next month",share:"Share",linkCopied:"Link copied",shareFail:"Couldn't share — link: "}
 };
 /* ---------- state ---------- */
-var LS_KEY="daily-portion-v1", CACHE_KEY="daily-portion-textcache-v1", CAL_KEY="daily-portion-calcache-v1";
+var LS_KEY="daily-portion-v1", CACHE_KEY="daily-portion-textcache-v2", CAL_KEY="daily-portion-calcache-v1";
 var state=loadState();
 migratePlans(state);
 function defaultState(){return{lang:"he",theme:"system",plans:[],defaultStudyDays:[0,1,2,3,4,5,6],fontSize:21,readLang:null};}
@@ -339,6 +344,9 @@ function migratePlans(s){
   var vols=[127,242,344,428,529,697];
   function vol(u){for(var i=0;i<vols.length;i++)if(u<=vols[i])return i;return 5;}
   (s.plans||[]).forEach(function(p){
+    delete p.paused; /* Pause was removed: paused plans simply become active again */
+    if(!p.checkoffs)p.checkoffs=[];
+    if(p.type==="custom"&&!p.startDate)p.startDate=p.created||todayStr();
     if(p.type==="custom"&&p.corpus==="mb"&&p.startBook===0&&p.endBook===0&&(p.startUnit>127||p.endUnit>127)){
       p.startBook=vol(p.startUnit);p.endBook=vol(p.endUnit);
     }
@@ -355,7 +363,7 @@ function migratePlans(s){
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
 function cacheGet(k,key){try{var c=JSON.parse(localStorage.getItem(k))||{};return c[key];}catch(e){return null;}}
 function cacheSet(k,key,val){try{var c=JSON.parse(localStorage.getItem(k))||{};c[key]=val;var keys=Object.keys(c);if(keys.length>60)delete c[keys[0]];localStorage.setItem(k,JSON.stringify(c));}catch(e){}}
-var view={tab:"today",returnTab:"today",screen:null,wizardStep:1,wiz:null,reading:null,calMonth:null,calSel:null,planId:null,confirm:null};
+var view={tab:"today",returnTab:"today",screen:null,wizardStep:1,wiz:null,reading:null,calMonth:null,calSel:null,planId:null,confirm:null,editingId:null};
 /* Calendar motion state (see calendar swipe section). calAnim is a pending
    entry slide {from,duration}; calAnimHandle is the running WAAPI animation. */
 var calDrag=null,calSuppressClickUntil=0,calAnimHandle=null,calAnimGrid=null,calRenderPending=false,calRenderScheduled=false;
@@ -390,6 +398,21 @@ function hebrewMonthYear(d){
     parts.forEach(function(p){if(p.type==="month")month=p.value;if(p.type==="year")year=parseInt(p.value,10);});
     return month+" ה׳"+hebNum(year%1000);
   }catch(e){return "";}
+}
+function hebrewMonthSpan(first){
+  var last=new Date(first.getFullYear(),first.getMonth()+1,0);
+  function parts(d){
+    try{
+      var ps=new Intl.DateTimeFormat("he-u-ca-hebrew",{month:"long",year:"numeric"}).formatToParts(d),m="",y=0;
+      ps.forEach(function(x){if(x.type==="month")m=x.value;if(x.type==="year")y=parseInt(x.value,10);});
+      return{month:m,year:y};
+    }catch(e){return{month:"",year:0};}
+  }
+  var a=parts(first),b=parts(last);
+  if(!a.month)return "";
+  if(a.month===b.month&&a.year===b.year)return a.month+" ה׳"+hebNum(a.year%1000);
+  if(a.year===b.year)return a.month+"–"+b.month+" ה׳"+hebNum(b.year%1000);
+  return a.month+" ה׳"+hebNum(a.year%1000)+" – "+b.month+" ה׳"+hebNum(b.year%1000);
 }
 /* Hebrew numerals */
 function hebNum(n){
@@ -439,6 +462,16 @@ function effectiveDays(plan){
 }
 function isStudyDay(plan,date){return effectiveDays(plan).indexOf(date.getDay())>=0;}
 function totalPortions(plan){var u=buildUnits(plan);return Math.ceil(u.length/Math.max(1,plan.amount));}
+function planName(plan){
+  if(plan.name)return plan.name;
+  if(plan.type==="preset"){var pr=PRESETS.filter(function(x){return x.id===plan.preset;})[0];return isHe()?pr.he:pr.en;}
+  var corpus=corpusById(plan.corpus);return isHe()?corpus.he:corpus.en;
+}
+function remainingPortions(plan){
+  var left=buildUnits(plan).length-plan.position;
+  return left<=0?0:Math.ceil(left/Math.max(1,plan.amount));
+}
+function planStarted(plan){return !plan.startDate||plan.startDate<=todayStr();}
 function currentPortion(plan){
   var units=buildUnits(plan);
   if(plan.position>=units.length)return null;
@@ -451,10 +484,10 @@ function nextPortion(plan){
 }
 function doneToday(plan){return plan.checkoffs.some(function(c){return c.date===todayStr();});}
 function finishDate(plan,fromDate){
-  var remaining=totalPortions(plan)-Math.floor(plan.position/Math.max(1,plan.amount));
-  if(doneToday(plan))remaining-=0; /* position already advanced */
+  var remaining=remainingPortions(plan);
   if(remaining<=0)return null;
   var d=new Date(fromDate||new Date());d.setHours(0,0,0,0);
+  if(plan.startDate&&parseD(plan.startDate)>d)d=parseD(plan.startDate);
   var counted=0,guard=0;
   /* if today's portion not done and today is a study day, today counts */
   while(counted<remaining&&guard<3650){
@@ -567,8 +600,8 @@ function backBtn(action){
 }
 function topBar(){
   var now=new Date();
-  var greg=t().daysFull[now.getDay()]+", "+fmtDate(now);
-  return '<div class="topbar"><div><h1 class="hebrew-date">'+esc(hebrewDate(now))+'</h1><div class="greg-date">'+esc(greg)+'</div></div>'+
+  return '<div class="topbar"><div><h1 class="hebrew-date">'+esc(hebrewDate(now))+'</h1><div class="greg-date">'+
+    esc(t().daysFull[now.getDay()])+', <span class="bidi-num">'+fmtDate(now)+'</span></div></div>'+
     '<div class="top-actions"><button class="icon-btn" data-action="share" aria-label="'+t().share+'" title="'+t().share+'">'+ICONS.share+"</button>"+
     '<button class="lang-btn" data-action="toggle-lang">'+(isHe()?"EN":"עב")+'</button>'+
     '<button class="icon-btn" data-action="open-settings" aria-label="'+t().settings+'">'+ICONS.sliders+"</button></div></div>";
@@ -578,8 +611,8 @@ function presetCard(plan){
   var item=presetItem(calToday,plan.preset);
   var done=presetDoneToday(plan);
   var title=item?(isHe()?(item.heRef||item.displayValue.he):(item.ref||item.displayValue.en)):(calToday===null?"…":(isHe()?p.subHe:p.subEn));
-  var sub=isHe()?p.he:p.en;
-  var html='<div class="card"><div class="plan-kicker">'+esc(sub)+(plan.paused?' · <span class="paused-tag">'+t().paused+"</span>":"")+"</div>";
+  var sub=planName(plan);
+  var html='<div class="card"><div class="plan-kicker">'+esc(sub)+"</div>";
   if(done){
     var tom=presetItem(calTomorrow,plan.preset);
     html+='<div class="done-state"><div class="done-check">✓</div><div class="portion-title" style="font-size:22px">'+t().wellDone+"</div>"+
@@ -599,9 +632,12 @@ function customCard(plan){
   var portion=currentPortion(plan);
   var done=doneToday(plan);
   var pct=total?Math.round(plan.position/total*100):100;
-  var dayNum=Math.min(totalPortions(plan),Math.floor(plan.position/Math.max(1,plan.amount))+ (done?0:1));
-  var html='<div class="card"><div class="plan-kicker">'+esc(isHe()?corpus.he:corpus.en)+(plan.paused?' · <span class="paused-tag">'+t().paused+"</span>":"")+"</div>";
-  if(!portion){
+  var dayNum=Math.max(1,Math.min(totalPortions(plan),totalPortions(plan)-remainingPortions(plan)+(done?0:1)));
+  var html='<div class="card"><div class="plan-kicker">'+esc(planName(plan))+"</div>";
+  if(portion&&!planStarted(plan)){
+    html+='<div class="portion-title" style="font-size:22px">'+esc(portionLabel(portion))+"</div>"+
+      '<div class="portion-sub">'+esc(t().startsOn(fmtDateLong(parseD(plan.startDate))))+"</div>";
+  }else if(!portion){
     html+='<div class="done-state"><div class="done-check">✓</div><div class="portion-title" style="font-size:23px">'+t().finishedAll+"</div></div>";
   }else if(done){
     var last=plan.checkoffs[plan.checkoffs.length-1];
@@ -651,7 +687,7 @@ function renderToday(){
   return html;
 }
 function renderPlans(){
-  var html='<div class="screen-head"><h2>'+t().plans+"</h2></div>";
+  var html=topBar()+'<div class="screen-head"><h2>'+t().plans+"</h2></div>";
   if(!state.plans.length){
     html+='<div class="empty-hero"><h2>'+t().welcome+"</h2><p>"+t().welcomeSub+"</p></div>"+presetButtons();
   }else{
@@ -659,7 +695,7 @@ function renderPlans(){
       var title,sub,pct=null;
       if(p.type==="preset"){
         var pr=PRESETS.filter(function(x){return x.id===p.preset;})[0];
-        title=isHe()?pr.he:pr.en;
+        title=planName(p);
         var item=presetItem(calToday,p.preset);
         sub=item?(t().todayIs+": "+(isHe()?(item.heRef||item.displayValue.he):item.ref)):"";
       }else{
@@ -669,11 +705,12 @@ function renderPlans(){
           var bk=corpus.books[units[0].bookIdx];
           title=bk.from?((isHe()?corpus.he:corpus.en)+" · "+(isHe()?bk.he:bk.en)):(isHe()?bk.he:bk.en);
         }
+        if(p.name)title=p.name;
         pct=units.length?Math.round(p.position/units.length*100):100;
         sub=(isHe()?corpus.he:corpus.en)+" · "+t().progressPct(pct);
       }
       return '<div class="card"><button class="plan-row" data-action="open-plan" data-id="'+p.id+'"><span class="grow">'+
-        '<span class="portion-title" style="font-size:21px;display:block">'+esc(title)+(p.paused?' <span class="paused-tag">'+t().paused+"</span>":"")+"</span>"+
+        '<span class="portion-title" style="font-size:21px;display:block">'+esc(title)+"</span>"+
         '<span class="portion-sub">'+esc(sub)+"</span>"+
         (pct!==null?'<span class="progress" style="display:block"><i style="width:'+pct+'%"></i></span>':"")+
         '</span><span class="muted" dir="ltr" style="font-size:22px">'+(isHe()?"‹":"›")+"</span></button></div>";
@@ -683,7 +720,26 @@ function renderPlans(){
   return html;
 }
 /* ---------- calendar ---------- */
-var parshaCache={};
+var parshaCache={},calMonthLoaded={},presetDayCache={};
+function loadMonthCalendars(monthDate){
+  if(!state.plans.some(function(p){return p.type==="preset";}))return;
+  var y=monthDate.getFullYear(),m=monthDate.getMonth(),key=y+"-"+m;
+  if(calMonthLoaded[key])return;
+  calMonthLoaded[key]=true;
+  var days=[],d=new Date(y,m,1);
+  /* include the visible spill-over days from neighbouring months */
+  var start=addDays(d,-d.getDay());
+  for(var i=0;i<42;i++)days.push(addDays(start,i));
+  var idx=0;
+  function next(){
+    if(idx>=days.length){if(view.tab==="calendar"&&!view.screen)scheduleRender();return;}
+    var date=days[idx++];
+    if(presetDayCache[dstr(date)]){next();return;}
+    fetchCalendars(date).then(function(items){presetDayCache[dstr(date)]=items;next();})
+      .catch(function(){presetDayCache[dstr(date)]=[];next();});
+  }
+  next();next();next();next(); /* gentle concurrency */
+}
 function loadParshiot(monthDate){
   var y=monthDate.getFullYear(),m=monthDate.getMonth();
   for(var d=1;d<=31;d++){
@@ -705,19 +761,20 @@ function portionsOnDate(date){
   state.plans.forEach(function(p){
     if(p.type==="preset"){
       var c=p.checkoffs.filter(function(x){return x.date===ds;})[0];
-      if(c)out.push({plan:p,label:c.label||"",done:true});
-      else if(ds===todayStr()&&!p.paused){
-        var item=presetItem(calToday,p.preset);
-        if(item)out.push({plan:p,label:isHe()?(item.heRef||item.displayValue.he):item.ref,done:false});
-      }
+      if(c){out.push({plan:p,label:c.label||"",done:true});return;}
+      var items=ds===todayStr()?calToday:presetDayCache[ds];
+      var item=presetItem(items,p.preset);
+      if(item)out.push({plan:p,label:isHe()?(item.heRef||item.displayValue.he):item.ref,done:false});
       return;
     }
     var c2=p.checkoffs.filter(function(x){return x.date===ds;})[0];
     if(c2){out.push({plan:p,label:c2.label||"",done:true});return;}
-    if(p.paused||date<today)return;
-    /* project forward from today */
+    if(date<today)return;
+    /* project forward from today (or the plan's start date, if later) */
     var units=buildUnits(p),pos=p.position,amt=Math.max(1,p.amount);
     var d=new Date(today),guard=0;
+    if(p.startDate&&parseD(p.startDate)>d)d=parseD(p.startDate);
+    if(date<d)return;
     if(doneToday(p)){/* today's already done; next portion tomorrow onward */}
     while(guard<730){
       if(isStudyDay(p,d)&&!(dstr(d)===todayStr()&&doneToday(p))){
@@ -735,6 +792,7 @@ function renderCalendar(){
   if(!view.calMonth){var n=new Date();view.calMonth=new Date(n.getFullYear(),n.getMonth(),1);}
   if(!view.calSel)view.calSel=todayStr();
   loadParshiot(view.calMonth);
+  loadMonthCalendars(view.calMonth);
   var y=view.calMonth.getFullYear(),m=view.calMonth.getMonth();
   var first=new Date(y,m,1),startOffset=first.getDay();
   var monthName=isHe()?first.toLocaleDateString("he-IL",{month:"long",year:"numeric"}):first.toLocaleDateString("en-GB",{month:"long",year:"numeric"});
@@ -743,13 +801,13 @@ function renderCalendar(){
   var prevBtn='<button class="icon-btn" data-action="cal-prev" aria-label="'+t().prevMonth+'">'+(isHe()?"›":"‹")+"</button>";
   var nextBtn='<button class="icon-btn" data-action="cal-next" aria-label="'+t().nextMonth+'">'+(isHe()?"‹":"›")+"</button>";
   var calTitle='<div dir="'+(isHe()?"rtl":"ltr")+'" style="text-align:center"><h2>'+esc(monthName)+
-    '</h2><div class="muted small">'+esc(hebrewMonthYear(first))+"</div></div>";
-  var html='<div class="cal-head">'+(isHe()?nextBtn+calTitle+prevBtn:prevBtn+calTitle+nextBtn)+"</div>";
+    '</h2><div class="muted small">'+esc(hebrewMonthSpan(first))+"</div></div>";
+  var html=topBar()+'<div class="cal-head">'+(isHe()?nextBtn+calTitle+prevBtn:prevBtn+calTitle+nextBtn)+"</div>";
   html+='<div class="cal-viewport"><div class="cal-grid">'+t().days.map(function(d){return '<div class="cal-dow">'+d+"</div>";}).join("");
   for(var i=0;i<42;i++){
     var date=addDays(first,i-startOffset);
     var ds=dstr(date),out=date.getMonth()!==m;
-    var portions=out?[]:portionsOnDate(date);
+    var portions=portionsOnDate(date);
     var parsha=date.getDay()===6?parshaCache[ds]:null;
     html+='<button class="cal-cell'+(out?" out":"")+(ds===todayStr()?" today":"")+(ds===view.calSel?" sel":"")+'" data-action="cal-day" data-date="'+ds+'">'+
       '<span class="g">'+date.getDate()+'</span><span class="h">'+esc(hebrewDay(date))+"</span>"+
@@ -760,11 +818,11 @@ function renderCalendar(){
   }
   html+="</div></div>";
   var sel=parseD(view.calSel),selPortions=portionsOnDate(sel);
-  html+='<div class="card day-detail"><div class="plan-kicker">'+esc(hebrewDate(sel))+" · "+fmtDate(sel)+"</div>"+
+  html+='<div class="card day-detail"><div class="plan-kicker">'+esc(hebrewDate(sel))+' · <span class="bidi-num">'+fmtDate(sel)+"</span></div>"+
     '<div class="portion-title" style="font-size:21px">'+t().portionsOn+"</div>";
   if(!selPortions.length)html+='<p class="muted" style="margin:6px 0 0">'+t().noPortions+"</p>";
   else html+=selPortions.map(function(p){
-    var name=p.plan.type==="preset"?(function(){var pr=PRESETS.filter(function(x){return x.id===p.plan.preset;})[0];return isHe()?pr.he:pr.en;})():(isHe()?corpusById(p.plan.corpus).he:corpusById(p.plan.corpus).en);
+    var name=planName(p.plan);
     return '<p style="margin:8px 0"><b>'+esc(p.label)+'</b> <span class="muted small">'+esc(name)+" · "+(p.done?t().doneTag:t().plannedTag)+"</span></p>";
   }).join("");
   html+="</div>";
@@ -774,30 +832,79 @@ function renderCalendar(){
 /* ---------- wizard ---------- */
 function newWizard(){
   return{corpus:null,startBook:0,startUnit:1,endBook:0,endUnit:10,paceMode:"amount",amount:1,
-    finishDate:dstr(addDays(new Date(),60)),skipShabbat:true,studyDays:state.defaultStudyDays.slice()};
+    finishDate:dstr(addDays(new Date(),60)),skipShabbat:true,studyDays:state.defaultStudyDays.slice(),
+    name:"",startDate:todayStr(),restart:false};
+}
+function wizardFromPlan(plan){
+  var w=newWizard();
+  w.name=plan.name||"";w.startDate=plan.startDate||plan.created||todayStr();
+  if(plan.type==="custom"){
+    w.corpus=plan.corpus;w.startBook=plan.startBook;w.startUnit=plan.startUnit;
+    w.endBook=plan.endBook;w.endUnit=plan.endUnit;w.paceMode=plan.paceMode||"amount";
+    w.amount=plan.amount;w.finishDate=plan.finishDate||w.finishDate;
+    w.skipShabbat=!!plan.skipShabbat;w.studyDays=(plan.studyDays||[0,1,2,3,4,5,6]).slice();
+  }
+  return w;
+}
+function studyDayCount(w,until){
+  var plan={studyDays:w.studyDays,skipShabbat:w.skipShabbat};
+  var d=parseD(w.startDate||todayStr()),today=new Date();today.setHours(0,0,0,0);
+  if(d<today)d=today;
+  var days=0,guard=0;
+  while(d<=until&&guard<3650){if(isStudyDay(plan,d))days++;d=addDays(d,1);guard++;}
+  return days;
 }
 function wizUnits(){
   var w=view.wiz;if(!w.corpus)return[];
   return buildUnits({corpus:w.corpus,startBook:w.startBook,startUnit:w.startUnit,endBook:w.endBook,endUnit:w.endUnit});
 }
+function wizPositionOffset(){
+  if(!view.editingId||view.wiz.restart)return 0;
+  var plan=state.plans.filter(function(p){return p.id===view.editingId;})[0];
+  return plan&&plan.type==="custom"?Math.min(plan.position,wizUnits().length):0;
+}
 function wizAmount(){
   var w=view.wiz,units=wizUnits();
   if(w.paceMode==="amount")return Math.max(1,w.amount);
-  var plan={studyDays:w.studyDays,skipShabbat:w.skipShabbat};
-  var end=parseD(w.finishDate),d=new Date();d.setHours(0,0,0,0);
-  var days=0,guard=0;
-  while(d<=end&&guard<3650){if(isStudyDay(plan,d))days++;d=addDays(d,1);guard++;}
-  if(days<1)days=1;
-  return Math.max(1,Math.ceil(units.length/days));
+  var days=Math.max(1,studyDayCount(w,parseD(w.finishDate)));
+  var remaining=Math.max(1,units.length-wizPositionOffset());
+  return Math.max(1,Math.ceil(remaining/days));
 }
 function wizPreview(){
   var w=view.wiz,corpus=corpusById(w.corpus),units=wizUnits(),amt=wizAmount();
-  var portions=Math.ceil(units.length/amt);
+  var offset=wizPositionOffset();
+  var portions=Math.ceil(Math.max(0,units.length-offset)/amt);
   var plan={corpus:w.corpus,startBook:w.startBook,startUnit:w.startUnit,endBook:w.endBook,endUnit:w.endUnit,
-    amount:amt,position:0,studyDays:w.studyDays,skipShabbat:w.skipShabbat,checkoffs:[]};
+    amount:amt,position:offset,studyDays:w.studyDays,skipShabbat:w.skipShabbat,checkoffs:[],startDate:w.startDate};
   var fin=finishDate(plan,new Date());
   var unitName=amt===1?(isHe()?corpus.unitHe:corpus.unitEn):(isHe()?corpus.unitPluralHe:corpus.unitPluralEn);
   return t().preview(amt,unitName,portions,fin?fmtDateLong(fin):"");
+}
+function wizNotes(){
+  var w=view.wiz,corpus=corpusById(w.corpus),units=wizUnits(),notes=[];
+  if(w.corpus==="yerushalmi")notes.push(t().yerushalmiWarn);
+  if(w.paceMode==="date"){
+    var days=studyDayCount(w,parseD(w.finishDate));
+    if(days>Math.max(1,units.length-wizPositionOffset())){
+      /* Finish-by date is so far away that even 1/day ends earlier: say so
+         clearly instead of silently keeping 1/day. */
+      var plan={corpus:w.corpus,startBook:w.startBook,startUnit:w.startUnit,endBook:w.endBook,endUnit:w.endUnit,
+        amount:1,position:wizPositionOffset(),studyDays:w.studyDays,skipShabbat:w.skipShabbat,checkoffs:[],startDate:w.startDate};
+      var fin=finishDate(plan,new Date());
+      var unit=isHe()?corpus.unitHe:corpus.unitEn;
+      notes.push(t().minPace(unit,fin?fmtDateLong(fin):""));
+    }
+  }
+  return notes.map(function(n){return '<div class="notice">'+esc(n)+"</div>";}).join("");
+}
+function effectiveDayCount(days,skipShabbat){
+  var d=days.slice();
+  if(skipShabbat)d=d.filter(function(x){return x!==6;});
+  return d.length;
+}
+function studyDaysSummary(days,skipShabbat){
+  var n=effectiveDayCount(days,skipShabbat);
+  return t().studyDays+" · "+n+"/7"+(skipShabbat&&days.indexOf(6)>=0?" ("+t().shabbatSkippedNote+")":"");
 }
 function bookOptions(corpus,sel){
   return corpus.books.map(function(b,i){
@@ -813,14 +920,16 @@ function unitOptions(corpus,bookIdx,sel){
     html+='<option value="'+u+'"'+(u===sel?" selected":"")+">"+(isHe()?hebNum(u):u)+"</option>";
   return html;
 }
-function dayChips(days,action){
+function dayChips(days,action,skipShabbat){
   return '<div class="day-chips">'+t().days.map(function(d,i){
-    return '<button class="chip'+(days.indexOf(i)>=0?" on":"")+'" data-action="'+action+'" data-day="'+i+'">'+d+"</button>";
+    var off=skipShabbat&&i===6;
+    return '<button class="chip'+(days.indexOf(i)>=0&&!off?" on":"")+(off?" off-note":"")+'" data-action="'+action+'" data-day="'+i+'"'+
+      (off?' title="'+t().shabbatSkippedNote+'"':"")+">"+d+"</button>";
   }).join("")+"</div>";
 }
 function renderWizard(){
   var w=view.wiz;
-  var head='<div class="screen-head">'+backBtn(view.wizardStep===2?"wiz-back":"wiz-cancel")+"<h2>"+t().newPlanTitle+"</h2>"+
+  var head='<div class="screen-head">'+backBtn(view.wizardStep===2?"wiz-back":"wiz-cancel")+"<h2>"+(view.editingId?t().editPlan:t().newPlanTitle)+"</h2>"+
     (view.wizardStep===2?'<button class="icon-btn" data-action="wiz-cancel" aria-label="'+t().cancel+'">✕</button>':"")+"</div>";
   if(view.wizardStep===1){
     return head+'<h3 class="section-title" style="margin-top:6px">'+t().presets+"</h3>"+presetButtons()+
@@ -831,7 +940,8 @@ function renderWizard(){
       }).join("")+"</div>";
   }
   var corpus=corpusById(w.corpus);
-  var html=head+'<div class="preview">'+esc(wizPreview())+"</div>";
+  var html=head+(view.editingId?'<div class="notice">'+t().editNote+"</div>":"")+
+    '<div class="preview">'+esc(wizPreview())+"</div>"+wizNotes();
   html+='<div class="field"><label>'+esc(isHe()?corpus.he:corpus.en)+"</label>"+
     '<div class="range-grid"><div><div class="lbl">'+t().from+" · "+t().book+'</div><select data-change="wiz-start-book">'+bookOptions(corpus,w.startBook)+"</select></div>"+
     '<div><div class="lbl">'+esc(isHe()?corpus.unitHe:corpus.unitEn)+'</div><select data-change="wiz-start-unit">'+unitOptions(corpus,w.startBook,w.startUnit)+"</select></div>"+
@@ -846,13 +956,23 @@ function renderWizard(){
       '<button data-action="wiz-amount" data-delta="1" aria-label="+">＋</button></div>';
   }else{
     html+='<div style="margin-top:14px"><div class="lbl muted small" style="margin-bottom:4px">'+t().finishDateLabel+
-      '</div><input type="date" data-change="wiz-finish" value="'+w.finishDate+'" min="'+dstr(addDays(new Date(),1))+'"></div>';
+      '</div><input type="date" data-change="wiz-finish" value="'+w.finishDate+'" min="'+
+      (w.startDate&&w.startDate>dstr(addDays(new Date(),1))?w.startDate:dstr(addDays(new Date(),1)))+'"></div>';
   }
   html+="</div>";
   html+='<div class="toggle-row"><div><b>'+t().skipShabbat+"</b><span>"+t().skipShabbatSub+'</span></div>'+
     '<button class="switch'+(w.skipShabbat?" on":"")+'" data-action="wiz-shabbat" aria-label="'+t().skipShabbat+'"></button></div>';
-  html+='<details class="days"><summary>'+t().studyDays+" · "+w.studyDays.length+"/7</summary>"+dayChips(w.studyDays,"wiz-day")+"</details>";
-  html+='<button class="primary" data-action="wiz-create">'+t().create+"</button>"+
+  html+='<details class="days"><summary>'+esc(studyDaysSummary(w.studyDays,w.skipShabbat))+"</summary>"+dayChips(w.studyDays,"wiz-day",w.skipShabbat)+"</details>";
+  html+='<div class="field"><label>'+t().planName+' <span class="hint">'+t().planNameHint+'</span></label>'+
+    '<input type="text" data-change="wiz-name" value="'+esc(w.name||"")+'" maxlength="60"></div>';
+  html+='<div class="field"><label>'+t().startDate+'</label>'+
+    '<input type="date" data-change="wiz-start" value="'+esc(w.startDate||todayStr())+'"></div>';
+  if(view.editingId){
+    html+='<div class="field"><label>'+t().editPlan+'</label><div class="seg" style="grid-template-columns:1fr">'+
+      '<button class="'+(!w.restart?"on":"")+'" data-action="wiz-restart" data-restart="0">'+t().keepPlace+"</button>"+
+      '<button class="'+(w.restart?"on":"")+'" data-action="wiz-restart" data-restart="1">'+t().restartScope+"</button></div></div>";
+  }
+  html+='<button class="primary" data-action="wiz-create">'+(view.editingId?t().saveChanges:t().create)+"</button>"+
     '<button class="ghost" data-action="wiz-cancel">'+t().cancel+"</button>";
   return html;
 }
@@ -863,13 +983,13 @@ function renderPlanDetail(){
   var title,body="";
   if(p.type==="preset"){
     var pr=PRESETS.filter(function(x){return x.id===p.preset;})[0];
-    title=isHe()?pr.he:pr.en;
+    title=planName(p);
     var item=presetItem(calToday,p.preset);
     body='<p class="muted">'+esc(isHe()?pr.subHe:pr.subEn)+"</p>"+
       (item?'<p><b>'+t().todayIs+":</b> "+esc(isHe()?(item.heRef||item.displayValue.he):item.ref)+"</p>":"");
   }else{
     var corpus=corpusById(p.corpus),units=buildUnits(p);
-    title=(isHe()?corpus.he:corpus.en);
+    title=planName(p);
     var pct=units.length?Math.round(p.position/units.length*100):100;
     var fin=finishDate(p,new Date());
     body='<p style="margin:4px 0"><b>'+esc(portionLabel([units[0]])+" – "+portionLabel([units[units.length-1]]))+"</b></p>"+
@@ -880,11 +1000,11 @@ function renderPlanDetail(){
       '<button data-action="plan-amount" data-delta="1">＋</button></div></div>'+
       '<div class="toggle-row"><div><b>'+t().skipShabbat+"</b><span>"+t().skipShabbatSub+'</span></div>'+
       '<button class="switch'+(p.skipShabbat?" on":"")+'" data-action="plan-shabbat"></button></div>'+
-      '<details class="days"><summary>'+t().studyDays+" · "+p.studyDays.length+'/7</summary>'+dayChips(p.studyDays,"plan-day")+"</details>";
+      '<details class="days"><summary>'+esc(studyDaysSummary(p.studyDays,p.skipShabbat))+"</summary>"+dayChips(p.studyDays,"plan-day",p.skipShabbat)+"</details>";
   }
   var html='<div class="screen-head">'+backBtn("back-prev")+"<h2>"+esc(title)+"</h2></div>"+
     '<div class="card">'+body+"</div>"+
-    '<button class="ghost" data-action="plan-pause">'+(p.paused?t().resume:t().pause)+"</button>";
+    '<button class="ghost" data-action="plan-edit">'+t().editPlan+"</button>";
   if(view.confirm==="delete-plan"){
     html+='<div class="confirm-box"><b>'+t().deleteConfirm+'</b><div class="row">'+
       '<button class="danger-btn" style="margin:0" data-action="plan-delete-yes">'+t().yesDelete+"</button>"+
@@ -921,41 +1041,98 @@ function renderSettings(){
   return html;
 }
 /* ---------- reading ---------- */
+/* Text is kept in sections so structure survives: a daf is two amudim,
+   a parsha is several chapters, a Yerushalmi chapter is several halakhot.
+   Flattening everything into one list hid the second amud. */
+function toSections(x){
+  if(typeof x==="string")return x.trim()?[[x]]:[];
+  if(!Array.isArray(x))return[];
+  if(x.length&&Array.isArray(x[0])){
+    return x.map(function(sec){
+      var out=[];flattenText(sec,out);return out;
+    });
+  }
+  var flat=[];flattenText(x,flat);
+  return flat.length?[flat]:[];
+}
 function flattenText(x,out){
   if(typeof x==="string"){if(x.trim())out.push(x);return;}
   if(Array.isArray(x))x.forEach(function(v){flattenText(v,out);});
 }
 function stripHtml(s){
   var doc=new DOMParser().parseFromString(String(s),"text/html");
-  return doc.body?doc.body.textContent||"":"";
+  if(!doc.body)return "";
+  /* Sefaria embeds footnote bodies inline next to their markers; showing
+     both duplicates the note inside the sentence. Drop both. */
+  var junk=doc.body.querySelectorAll(".footnote,.footnote-marker,sup,[data-overlay]");
+  for(var i=0;i<junk.length;i++)junk[i].remove();
+  return (doc.body.textContent||"").replace(/\s+/g," ").trim();
 }
 function openReading(opts){
   view.returnTab=view.tab;
   view.screen="reading";
-  view.reading={title:opts.title,ref:opts.ref,planId:opts.planId,kind:opts.kind,status:"loading",he:null,en:null,versions:[]};
+  var refs=opts.refs||[{ref:opts.ref}];
+  view.reading={title:opts.title,refs:refs,planId:opts.planId,kind:opts.kind,
+    status:"loading",parts:null,versions:[]};
   if(!state.readLang)state.readLang=state.lang;
   render();window.scrollTo(0,0);
-  var cached=cacheGet(CACHE_KEY,opts.ref);
-  if(cached){view.reading.status="ok";view.reading.he=cached.he;view.reading.en=cached.en;view.reading.versions=cached.versions;render();return;}
-  fetchText(opts.ref);
+  fetchText();
 }
-function fetchText(ref){
-  var url="https://www.sefaria.org/api/v3/texts/"+encodeURIComponent(ref)+"?version=hebrew&version=english";
-  fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
-    if(!view.reading||view.reading.ref!==ref)return;
+function fetchOneRef(meta){
+  var cached=cacheGet(CACHE_KEY,meta.ref);
+  if(cached)return Promise.resolve(Object.assign({},meta,cached));
+  var url="https://www.sefaria.org/api/v3/texts/"+encodeURIComponent(meta.ref)+"?version=hebrew&version=english";
+  return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(j){
     var he=[],en=[],versions=[];
     (j.versions||[]).forEach(function(v){
-      var flat=[];flattenText(v.text,flat);
       versions.push({lang:v.language,title:v.versionTitle,license:v.license});
-      if(v.language==="he")he=flat;else if(v.language==="en")en=flat;
+      if(v.language==="he")he=toSections(v.text);
+      else if(v.language==="en")en=toSections(v.text);
     });
     if(!he.length&&!en.length)throw new Error("empty");
-    view.reading.status="ok";view.reading.he=he;view.reading.en=en;view.reading.versions=versions;
-    cacheSet(CACHE_KEY,ref,{he:he,en:en,versions:versions});
+    var data={heSections:he,enSections:en,versions:versions};
+    cacheSet(CACHE_KEY,meta.ref,data);
+    return Object.assign({},meta,data);
+  });
+}
+function fetchText(){
+  var reading=view.reading;if(!reading)return;
+  Promise.all(reading.refs.map(fetchOneRef)).then(function(parts){
+    if(view.reading!==reading)return;
+    reading.status="ok";reading.parts=parts;
+    var seen={},versions=[];
+    parts.forEach(function(part){(part.versions||[]).forEach(function(v){
+      var k=v.lang+v.title;if(!seen[k]){seen[k]=true;versions.push(v);}
+    });});
+    reading.versions=versions;
     render();
   }).catch(function(){
-    if(view.reading&&view.reading.ref===ref){view.reading.status="error";render();}
+    if(view.reading===reading){reading.status="error";render();}
   });
+}
+function readingCanFinish(r){
+  var plan=state.plans.filter(function(p){return p.id===r.planId;})[0];
+  if(!plan||!planStarted(plan))return false;
+  if(r.kind==="custom")return !doneToday(plan)&&!!currentPortion(plan);
+  if(r.kind==="preset")return !presetDoneToday(plan);
+  return false;
+}
+function sectionHeading(part,idx){
+  if(part.sectionKind==="amud")return t().amud(idx);
+  if(part.sectionKind==="halakha")return t().halakha(isHe()?hebNum(idx+1):idx+1);
+  if(part.sectionKind==="chapter"){
+    var ch=(part.startSection||1)+idx;
+    return t().chapterHead(isHe()?hebNum(ch):ch);
+  }
+  return "";
+}
+function segmentNumber(part,secIdx,segIdx){
+  if(part.sectionKind==="verse"||part.sectionKind==="chapter"){
+    var ch=(part.startSection||1)+secIdx;
+    var v=(secIdx===0?(part.startVerse||1):1)+segIdx;
+    return ch+":"+v;
+  }
+  return String(segIdx+1);
 }
 function renderReading(){
   var r=view.reading;
@@ -967,33 +1144,81 @@ function renderReading(){
     '<button class="'+(state.readLang==="both"?"on":"")+'" data-action="read-lang" data-lang="both">'+t().both+"</button></div>"+
     '<button class="font-btn" data-action="font" data-delta="-2" aria-label="A-">A−</button>'+
     '<button class="font-btn" data-action="font" data-delta="2" aria-label="A+">A＋</button></div>';
+  var sefariaUrl="https://www.sefaria.org/"+encodeURIComponent(r.refs[0].ref).replace(/%2C/g,",");
+  var finishBtn=readingCanFinish(r)?'<button class="done-btn" data-action="done-reading">✓ '+t().checkOff+"</button>":"";
   if(r.status==="loading"){
     html+='<div class="loading"><div class="spinner"></div>'+t().loading+"</div>";
   }else if(r.status==="error"){
-    html+='<div class="card" style="text-align:center"><p>'+t().loadFail+'</p><button class="primary" data-action="retry-read">'+t().retry+"</button></div>";
+    /* Even when the text fails, the reader can open Sefaria or mark the
+       portion done — never a dead end. */
+    html+='<div class="card" style="text-align:center"><p>'+t().loadFail+'</p>'+
+      '<button class="primary" data-action="retry-read">'+t().retry+"</button>"+
+      '<a class="ghost" href="'+esc(sefariaUrl)+'" target="_blank" rel="noopener">'+t().openSefaria+"</a>"+
+      finishBtn+"</div>";
   }else{
-    var showHe=state.readLang!=="en"&&r.he&&r.he.length;
-    var showEn=state.readLang!=="he"&&r.en&&r.en.length;
-    if(!showHe&&!showEn){showHe=!!(r.he&&r.he.length);showEn=!showHe;}
-    var n=Math.max(showHe?r.he.length:0,showEn?r.en.length:0);
     html+='<div class="text-body" style="font-size:'+state.fontSize+'px">';
-    for(var i=0;i<n;i++){
-      if(showHe&&r.he[i])html+='<p dir="rtl"><span class="seg-num">'+(i+1)+"</span>"+esc(stripHtml(r.he[i]))+"</p>";
-      if(showEn&&r.en[i])html+='<p class="en-seg" dir="ltr"><span class="seg-num">'+(i+1)+"</span>"+esc(stripHtml(r.en[i]))+"</p>";
-    }
-    html+="</div>";
-    html+='<button class="done-btn" data-action="done-reading">✓ '+t().checkOff+"</button>";
+    r.parts.forEach(function(part){
+      var hasHe=part.heSections&&part.heSections.some(function(x){return x.length;});
+      var hasEn=part.enSections&&part.enSections.some(function(x){return x.length;});
+      var showHe=state.readLang!=="en"&&hasHe;
+      var showEn=state.readLang!=="he"&&hasEn;
+      if(!showHe&&!showEn){showHe=hasHe;showEn=!showHe;}
+      if(part.heading)html+='<h3 class="sec-head">'+esc(part.heading)+"</h3>";
+      var nSec=Math.max(showHe?part.heSections.length:0,showEn?part.enSections.length:0);
+      for(var si=0;si<nSec;si++){
+        var heSec=showHe?(part.heSections[si]||[]):[];
+        var enSec=showEn?(part.enSections[si]||[]):[];
+        if(!heSec.length&&!enSec.length)continue;
+        var head=sectionHeading(part,si);
+        if(head)html+='<h3 class="sec-head">'+esc(head)+"</h3>";
+        var n=Math.max(heSec.length,enSec.length);
+        for(var i=0;i<n;i++){
+          var num='<span class="seg-num bidi-num">'+segmentNumber(part,si,i)+"</span>";
+          if(heSec[i])html+='<p dir="rtl">'+num+esc(stripHtml(heSec[i]))+"</p>";
+          if(enSec[i])html+='<p class="en-seg" dir="ltr">'+num+esc(stripHtml(enSec[i]))+"</p>";
+        }
+      }
+    });
+    html+="</div>"+finishBtn;
     html+='<div class="attribution">'+r.versions.map(function(v){
       return esc((v.lang==="he"?"עברית: ":"English: ")+v.title+(v.license?" ("+v.license+")":""));
-    }).join("<br>")+'<br><a href="https://www.sefaria.org/'+esc(r.ref)+'" target="_blank" rel="noopener">'+t().poweredBy+"</a></div>";
+    }).join("<br>")+'<br><a href="'+esc(sefariaUrl)+'" target="_blank" rel="noopener">'+t().poweredBy+"</a></div>";
   }
   return html;
 }
 /* ---------- actions ---------- */
 function addPreset(presetId){
+  if(view.editingId){
+    var plan=state.plans.filter(function(p){return p.id===view.editingId;})[0];
+    if(plan){
+      /* Replace scope, keep history: same plan, new preset. */
+      var name=plan.name,checkoffs=plan.checkoffs,created=plan.created,id=plan.id;
+      Object.keys(plan).forEach(function(k){delete plan[k];});
+      Object.assign(plan,{id:id,type:"preset",preset:presetId,name:name,checkoffs:checkoffs,created:created});
+      save();view.editingId=null;view.screen="planDetail";view.planId=id;render();toast(t().added);return;
+    }
+    view.editingId=null;
+  }
   if(state.plans.some(function(p){return p.type==="preset"&&p.preset===presetId;})){toast(t().alreadyHave);return;}
-  state.plans.push({id:uid(),type:"preset",preset:presetId,paused:false,checkoffs:[],created:todayStr()});
+  state.plans.push({id:uid(),type:"preset",preset:presetId,checkoffs:[],created:todayStr()});
   save();view.screen=null;view.tab="today";render();toast(t().added);
+}
+function readingRefsForCustom(plan,portion){
+  return portion.map(function(u){
+    var kind=plan.corpus==="bavli"?"amud":plan.corpus==="yerushalmi"?"halakha":plan.corpus==="tanakh"?"verse":null;
+    return{ref:u.ref,heading:portion.length>1?(isHe()?u.labelHe:u.labelEn):null,
+      sectionKind:kind,startSection:u.unit,startVerse:1};
+  });
+}
+function readingRefsForPreset(plan,item){
+  var ref=item.url||item.ref,meta={ref:ref};
+  if(plan.preset==="daf")meta.sectionKind="amud";
+  else{
+    var m=String(item.ref||"").match(/(\d+):(\d+)/);
+    if(m){meta.startSection=+m[1];meta.startVerse=+m[2];
+      meta.sectionKind=plan.preset==="parsha"?"chapter":"verse";}
+  }
+  return[meta];
 }
 function markCustomDone(plan){
   var portion=currentPortion(plan);if(!portion)return;
@@ -1041,35 +1266,70 @@ document.addEventListener("click",function(e){
     case "set-theme":state.theme=el.getAttribute("data-theme");save();render();break;
     case "open-settings":view.returnTab=view.tab;view.screen="settings";view.confirm=null;render();window.scrollTo(0,0);break;
     case "back-prev":view.screen=null;view.tab=view.returnTab||"today";view.confirm=null;render();window.scrollTo(0,0);break;
-    case "open-wizard":view.returnTab=view.tab;view.screen="wizard";view.wizardStep=1;view.wiz=newWizard();render();window.scrollTo(0,0);break;
-    case "wiz-cancel":view.screen=null;view.tab=view.returnTab||view.tab;render();break;
+    case "open-wizard":view.editingId=null;view.returnTab=view.tab;view.screen="wizard";view.wizardStep=1;view.wiz=newWizard();render();window.scrollTo(0,0);break;
+    case "wiz-cancel":
+      if(view.editingId){view.planId=view.editingId;view.editingId=null;view.screen="planDetail";}
+      else{view.screen=null;view.tab=view.returnTab||view.tab;}
+      render();break;
+    case "plan-edit":{var ep=currentPlan();if(ep){view.editingId=ep.id;view.wiz=wizardFromPlan(ep);
+      view.screen="wizard";view.wizardStep=ep.type==="custom"?2:1;render();window.scrollTo(0,0);}break;}
+    case "wiz-restart":view.wiz.restart=el.getAttribute("data-restart")==="1";render();break;
     case "wiz-back":view.wizardStep=1;render();break;
     case "add-preset":addPreset(el.getAttribute("data-preset"));break;
     case "wiz-corpus":{
       var w=view.wiz;w.corpus=el.getAttribute("data-corpus");
       var corpus=corpusById(w.corpus),start=bookStart(corpus,0);
-      w.startBook=0;w.startUnit=start;w.endBook=0;w.endUnit=Math.min(corpus.books[0].units,start+9);
+      w.startBook=0;w.startUnit=start;w.endBook=0;
+      w.endUnit=w.corpus==="yerushalmi"?start:Math.min(corpus.books[0].units,start+9);
       view.wizardStep=2;render();window.scrollTo(0,0);break;}
     case "wiz-pace":view.wiz.paceMode=el.getAttribute("data-mode");render();break;
     case "wiz-amount":view.wiz.amount=Math.max(1,Math.min(50,view.wiz.amount+ +el.getAttribute("data-delta")));render();break;
     case "wiz-shabbat":view.wiz.skipShabbat=!view.wiz.skipShabbat;render();break;
-    case "wiz-day":toggleDay(view.wiz.studyDays,+el.getAttribute("data-day"));render();break;
+    case "wiz-day":{var wd=+el.getAttribute("data-day");
+      if(wd===6&&view.wiz.skipShabbat){view.wiz.skipShabbat=false;
+        if(view.wiz.studyDays.indexOf(6)<0)view.wiz.studyDays.push(6);}
+      else toggleDay(view.wiz.studyDays,wd);
+      view.wiz.studyDays.sort();render();break;}
     case "wiz-create":{
       var w2=view.wiz;
-      state.plans.push({id:uid(),type:"custom",corpus:w2.corpus,startBook:w2.startBook,startUnit:w2.startUnit,
+      var nameEl=document.querySelector('[data-change="wiz-name"]');
+      if(nameEl)w2.name=nameEl.value;
+      var fields={type:"custom",corpus:w2.corpus,startBook:w2.startBook,startUnit:w2.startUnit,
         endBook:w2.endBook,endUnit:w2.endUnit,paceMode:w2.paceMode,amount:wizAmount(),finishDate:w2.finishDate,
-        skipShabbat:w2.skipShabbat,studyDays:w2.studyDays.slice(),position:0,paused:false,checkoffs:[],created:todayStr()});
+        skipShabbat:w2.skipShabbat,studyDays:w2.studyDays.slice(),
+        name:(w2.name||"").trim()||undefined,startDate:w2.startDate||todayStr()};
+      if(view.editingId){
+        var ep2=state.plans.filter(function(p){return p.id===view.editingId;})[0];
+        if(ep2){
+          var keep={id:ep2.id,checkoffs:ep2.checkoffs,created:ep2.created,
+            position:ep2.type==="custom"&&!w2.restart?ep2.position:0};
+          Object.keys(ep2).forEach(function(k){delete ep2[k];});
+          Object.assign(ep2,fields,keep);
+          ep2.position=Math.min(ep2.position,buildUnits(ep2).length);
+          save();view.planId=ep2.id;view.editingId=null;view.screen="planDetail";
+          render();toast(t().added);break;
+        }
+        view.editingId=null;
+      }
+      state.plans.push(Object.assign({id:uid(),position:0,checkoffs:[],created:todayStr()},fields));
       save();view.screen=null;view.tab="today";render();toast(t().added);break;}
     case "done-custom":if(plan){markCustomDone(plan);render();toast(t().markedDone);}break;
-    case "undo-custom":if(plan){var c=plan.checkoffs.pop();if(c&&typeof c.from==="number")plan.position=c.from;save();render();}break;
+    case "undo-custom":if(plan){for(var ui=plan.checkoffs.length-1;ui>=0;ui--){
+        if(plan.checkoffs[ui].date===todayStr()){var c=plan.checkoffs.splice(ui,1)[0];
+          if(typeof c.from==="number")plan.position=c.from;break;}}
+      save();render();}break;
     case "done-preset":if(plan){markPresetDone(plan);render();toast(t().markedDone);}break;
-    case "undo-preset":if(plan){plan.checkoffs.pop();save();render();}break;
+    case "undo-preset":if(plan){var item2=presetItem(calToday,plan.preset);
+      for(var uj=plan.checkoffs.length-1;uj>=0;uj--){
+        if(item2?plan.checkoffs[uj].ref===item2.ref:plan.checkoffs[uj].date===todayStr()){
+          plan.checkoffs.splice(uj,1);break;}}
+      save();render();}break;
     case "read-custom":if(plan){var portion=currentPortion(plan);if(portion)openReading({
-      title:portionLabel(portion),ref:portion[0].ref,planId:plan.id,kind:"custom"});}break;
+      title:portionLabel(portion),refs:readingRefsForCustom(plan,portion),planId:plan.id,kind:"custom"});}break;
     case "read-preset":if(plan){var item=presetItem(calToday,plan.preset);if(item)openReading({
-      title:isHe()?(item.heRef||item.displayValue.he):item.ref,ref:item.url||item.ref,planId:plan.id,kind:"preset"});}break;
+      title:isHe()?(item.heRef||item.displayValue.he):item.ref,refs:readingRefsForPreset(plan,item),planId:plan.id,kind:"preset"});}break;
     case "close-reading":view.screen=null;view.tab=view.returnTab||"today";render();break;
-    case "retry-read":view.reading.status="loading";render();fetchText(view.reading.ref);break;
+    case "retry-read":view.reading.status="loading";render();fetchText();break;
     case "read-lang":state.readLang=el.getAttribute("data-lang");save();render();break;
     case "font":state.fontSize=Math.max(16,Math.min(32,state.fontSize+ +el.getAttribute("data-delta")));save();render();break;
     case "done-reading":{
@@ -1083,22 +1343,25 @@ document.addEventListener("click",function(e){
     case "open-plan":view.planId=id;view.returnTab=view.tab;view.screen="planDetail";view.confirm=null;render();window.scrollTo(0,0);break;
     case "plan-amount":{var pp=currentPlan();if(pp){pp.amount=Math.max(1,Math.min(50,pp.amount+ +el.getAttribute("data-delta")));save();render();}break;}
     case "plan-shabbat":{var p2=currentPlan();if(p2){p2.skipShabbat=!p2.skipShabbat;save();render();}break;}
-    case "plan-day":{var p3=currentPlan();if(p3){toggleDay(p3.studyDays,+el.getAttribute("data-day"));save();render();}break;}
-    case "plan-pause":{var p4=currentPlan();if(p4){p4.paused=!p4.paused;save();render();}break;}
+    case "plan-day":{var p3=currentPlan();if(p3){var pd=+el.getAttribute("data-day");
+      if(pd===6&&p3.skipShabbat){p3.skipShabbat=false;if(p3.studyDays.indexOf(6)<0)p3.studyDays.push(6);}
+      else toggleDay(p3.studyDays,pd);
+      p3.studyDays.sort();save();render();}break;}
     case "plan-delete":view.confirm="delete-plan";render();break;
     case "plan-delete-yes":state.plans=state.plans.filter(function(p){return p.id!==view.planId;});
-      save();view.screen=null;view.tab="plans";view.confirm=null;render();break;
+      save();view.screen=null;view.tab="plans";view.confirm=null;render();window.scrollTo(0,0);break;
     case "confirm-no":view.confirm=null;render();break;
     case "default-day":toggleDay(state.defaultStudyDays,+el.getAttribute("data-day"));save();render();break;
     case "export":{
       var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
       var aEl=document.createElement("a");aEl.href=URL.createObjectURL(blob);
       aEl.download="daily-portion-backup-"+todayStr()+".json";aEl.click();
-      setTimeout(function(){URL.revokeObjectURL(aEl.href);},2000);break;}
+      setTimeout(function(){URL.revokeObjectURL(aEl.href);},2000);toast(t().exported);break;}
     case "reset":view.confirm="reset";render();break;
     case "reset-yes":state=defaultState();save();
       try{localStorage.removeItem(CACHE_KEY);localStorage.removeItem(CAL_KEY);}catch(e){}
-      view.screen=null;view.tab="today";view.confirm=null;render();break;
+      view.screen=null;view.tab="today";view.confirm=null;view.editingId=null;
+      render();window.scrollTo(0,0);toast(t().deletedAll);break;
   }
 });
 function currentPlan(){return state.plans.filter(function(p){return p.id===view.planId;})[0];}
@@ -1130,6 +1393,8 @@ document.addEventListener("change",function(e){
     if(w.endBook<w.startBook){w.startBook=w.endBook;w.startUnit=bookStart(corpus,w.startBook);}}
   if(c==="wiz-end-unit")w.endUnit=+el.value;
   if(c==="wiz-finish")w.finishDate=el.value;
+  if(c==="wiz-name"){w.name=el.value;return;}
+  if(c==="wiz-start")w.startDate=el.value||todayStr();
   /* keep range valid */
   if(w.startBook===w.endBook&&w.endUnit<w.startUnit)w.endUnit=Math.min(corpus.books[w.endBook].units,w.startUnit+9);
   render();
