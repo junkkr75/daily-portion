@@ -184,7 +184,7 @@ details.days summary{font-weight:600;padding:10px 0;cursor:pointer;min-height:44
 .share-btn{display:flex;align-items:center;justify-content:center;gap:8px}
 .share-btn svg{width:19px;height:19px;flex:none}
 </style>
-</head>
+<!-- PWA --><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#12204a"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Daily Portion"></head>
 <body>
 <div class="wrap" id="app"></div>
 <nav class="bottom-nav" id="nav"></nav>
@@ -1708,5 +1708,5 @@ document.addEventListener("click",function(e){
 render();
 loadPresetData();
 </script>
-</body>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script></body>
 </html>
