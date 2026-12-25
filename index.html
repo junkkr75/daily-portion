@@ -1190,7 +1190,7 @@ function stripHtml(s){
   for(var i=0;i<junk.length;i++)junk[i].remove();
   return (doc.body.textContent||"").replace(/\s+/g," ").trim();
 }
-function openReading(opts){
+function openReading(opts){window.trackApp&&trackApp("study_open");
   view.returnTab=view.tab;
   view.screen="reading";
   var refs=opts.refs||[{ref:opts.ref}];
@@ -1500,7 +1500,7 @@ document.addEventListener("click",function(e){
     case "cal-prev":view.calAnim={from:isHe()?-56:56,duration:300};view.calMonth=new Date(view.calMonth.getFullYear(),view.calMonth.getMonth()-1,1);render();break;
     case "cal-next":view.calAnim={from:isHe()?56:-56,duration:300};view.calMonth=new Date(view.calMonth.getFullYear(),view.calMonth.getMonth()+1,1);render();break;
     case "cal-day":view.calSel=el.getAttribute("data-date");view.calDetailOpen=true;render();break;
-    case "open-plan":view.planId=id;view.returnTab=view.tab;view.screen="planDetail";view.confirm=null;render();window.scrollTo(0,0);break;
+    case "open-plan":window.trackApp&&trackApp("plan_open");view.planId=id;view.returnTab=view.tab;view.screen="planDetail";view.confirm=null;render();window.scrollTo(0,0);break;
     case "plan-amount":{var pp=currentPlan();if(pp){pp.amount=Math.max(1,Math.min(50,pp.amount+ +el.getAttribute("data-delta")));save();render();}break;}
     case "plan-shabbat":{var p2=currentPlan();if(p2){p2.skipShabbat=!p2.skipShabbat;save();render();}break;}
     case "plan-day":{var p3=currentPlan();if(p3){var pd=+el.getAttribute("data-day");
@@ -1708,5 +1708,5 @@ document.addEventListener("click",function(e){
 render();
 loadPresetData();
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script></body>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script><script src="/analytics.js" data-app="daily-portion" defer></script></body>
 </html>
